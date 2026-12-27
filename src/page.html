@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>La mégalopole éclatée</title>
+<meta name="claude:search" content="Webapp de présentation en français pour un talk de deux heures qui explique l'IA open weight en local. Le modèle est une ville la nuit, la machine est son réseau électrique. On navigue de séquence en séquence dans une ville 3D, avec des démos à manipuler, des notes d'orateur et un chronomètre. Rendu sombre et réaliste, fenêtres allumées, sol mouillé qui reflète, brume, accent orange.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+{{STYLE}}</style></head><body>
+<main id="stage">
+ <canvas id="gl" aria-label="Ville en trois dimensions, à faire tourner en glissant"></canvas>
+ <svg id="lines" aria-hidden="true"></svg><div id="zoom" role="group" aria-label="Zoom"><button data-z=".7" aria-label="Zoomer" title="Zoomer (+)">+</button><output id="zv">100 %</output><button data-z="1.43" aria-label="Dézoomer" title="Dézoomer (-)">−</button><button id="zr" disabled title="Revenir au cadrage (0)">Recadrer</button></div><div id="labs"></div>
+ <div id="head"><div><h1 id="title">Une mégalopole dans mon laptop : comprendre l’IA open weight</h1><p id="when"></p><p id="tech"></p></div>
+ <div id="tools"><button id="toggle" aria-pressed="true" title="Touche N">Notes</button><button id="full">Plein écran</button></div></div>
+ <div id="foot"><div id="ctl"></div><p id="sub" aria-live="polite"></p></div>
+</main>
+<aside aria-label="Notes de l’orateur">
+ <div id="clock"><div><time id="t">0:00:00</time><span id="gap">Chrono à l’arrêt</span></div><button id="play">Démarrer</button><button id="zero">À zéro</button></div>
+ <p class="goal" id="goal"></p><ol id="steps"></ol><div id="notes"></div>
+ <p style="font-size:13px;color:var(--dim);margin-top:28px">← → séquence · ↑ ↓ moment · Page suivante ou espace : avancer pas à pas (télécommande) · N : notes</p>
+</aside>
+<nav aria-label="Séquences"></nav>
+<script id="corps" type="text/plain">{{MODELE_HUMAIN}}</script>
+<script id="fourmi" type="text/plain">{{MODELE_FOURMI}}</script>
+<script id="data" type="application/json">{{SEQUENCES}}</script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+{{ETAT}}{{SCENE}}{{VUES}}{{APP}}</script></body></html>

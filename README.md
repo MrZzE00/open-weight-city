@@ -1,0 +1,84 @@
+# open-weight-city
+
+Comprendre l'IA open weight en inférence locale, à travers une ville en 3D. Support interactif d'un talk de 2 h : « Une mégalopole dans mon laptop ».
+
+La ville est le modèle, son réseau électrique est la machine.
+
+| Dans la ville | En vrai |
+|---|---|
+| Les habitants | Les paramètres |
+| Ce qui sort par la porte | Un token |
+| La jauge de la centrale | La mémoire |
+| La ligne électrique | La bande passante |
+| L'immeuble des archives, ses étages remplis | Le contexte, le KV cache |
+| La même ville en plus gros blocs | La quantization |
+| Quelques quartiers allumés | Les experts d'un modèle MoE |
+| Générateur en ville, centrale régionale, barrage | VRAM, RAM, SSD |
+
+## Présenter
+
+Ouvrir `index.html` dans un navigateur récent. Il faut une connexion à l'ouverture : three.js et les polices viennent d'internet.
+
+| Touche | Effet |
+|---|---|
+| ← → | Séquence précédente, suivante |
+| ↑ ↓ | Moment précédent, suivant |
+| ↓ dans la quantization | 16, 8, 4 puis 2 bits, avant de passer au moment suivant |
+| ↓ dans le MoE | Mot suivant : 3 fois à « Neuf numéros », 4 fois à « Trois sources d'électricité » |
+| Espace, page suivante | Avancer pas à pas (télécommande) |
+| N | Afficher ou masquer les notes |
+| + - 0 | Zoomer, dézoomer, recadrer |
+
+À la souris : la molette zoome, glisser tourne la vue, Maj + glisser la déplace.
+
+Les notes de l'orateur sont dans la page. Quiconque a le fichier peut les lire.
+
+## Modifier
+
+`index.html` est fabriqué à partir de `src/`. Ne pas le modifier à la main.
+
+| Fichier | Contenu |
+|---|---|
+| `src/sequences.json` | Titres, horaires, phrases à l'écran et notes de l'orateur |
+| `src/vues.js` | Pour chaque moment : cadrage, étiquettes et démo |
+| `src/scene.js` | La scène 3D : ville, eau, foule, fourmis, lumières et rendu |
+| `src/etat.js`, `src/app.js` | État des démos, boutons, clavier, chronomètre |
+| `src/style.css`, `src/page.html` | Présentation et squelette de la page |
+| `src/modeles/` | Modèles 3D animés et scripts qui les génèrent |
+
+```sh
+npm run build    # fabrique index.html
+npm run check    # vérifie qu'index.html correspond à src/
+```
+
+Pas besoin d'installer quoi que ce soit pour ces deux commandes, Node.js suffit.
+
+## Tester
+
+```sh
+npm install
+npx playwright install chromium
+npm test
+```
+
+Environ 5 minutes sans carte graphique. Les tests ouvrent chaque moment, cliquent sur tous les boutons, vérifient le zoom et le clavier, et cherchent les pixels invalides qui feraient clignoter l'image. Ils ne mesurent pas la fluidité : elle se juge sur la machine de présentation.
+
+## Régénérer les modèles 3D
+
+Utile seulement pour changer l'apparence des habitants ou des fourmis.
+
+```sh
+git clone https://github.com/makehumancommunity/mpfb2 ../mpfb2
+cd src/modeles
+python3 -m venv venv && venv/bin/pip install -r requirements.txt
+venv/bin/python human.py ../../../mpfb2/src/mpfb/data
+venv/bin/python ant.py
+```
+
+Version de mpfb2 utilisée : `30c159e4632ce72a6c0c6ec9650987cf432608cc`.
+
+## Crédits
+
+- [three.js](https://threejs.org) r160, licence MIT
+- Corps humains : données de [MakeHuman / MPFB](https://github.com/makehumancommunity/mpfb2), licence CC0
+- Fourmis, ville et textures : générées par les scripts de ce dépôt
