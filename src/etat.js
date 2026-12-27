@@ -4,7 +4,7 @@ const S=JSON.parse($('data').textContent),calm=matchMedia('(prefers-reduced-moti
 const min=s=>{const[a,b]=s.split(':');return a*60+ +b},clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 let cur=0,step=0;
 // État des démos
-const D={wifi:true,w:[62,26,12],words:[],mots:{moe:0,deep:0},votes:[0,0,0],hit:-1,pick:-1,ctx:1,quant:false,lanes:1,q35:false,res:12,fill:3,rn:3,bits:16,awake:[],draws:0,seen:new Set(),mem:24,fm:1,temp:1,gpu:100,local:false,task:[1,1,0]};
+const D={wifi:true,w:[62,26,12],words:[],mots:{moe:0,deep:0},votes:[0,0,0],hit:-1,pick:-1,ctx:1,quant:false,lanes:1,q35:false,res:12,fill:3,rn:3,bits:16,awake:[],draws:0,seen:new Set(),mem:24,fm:1,temp:1,gpu:100,local:false,foc:0,task:[1,1,0]};
 const TREE={'':[['bleu',62],['gris',26],['vide',12]],bleu:[['et',50],['ce',32],['comme',18]],et:[['calme',55],['froid',30],['lointain',15]],ce:[['matin',52],['soir',38],['midi',10]],comme:[['toujours',48],['hier',37],['jamais',15]]};
 TREE.gris=TREE.vide=TREE.bleu;
 const cand=()=>TREE[D.words.length?D.words[D.words.length-1]:'']||null;

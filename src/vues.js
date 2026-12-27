@@ -1,27 +1,30 @@
 /* ---------- Vues par séquence ---------- */
 // Les légendes donnent toujours le terme technique d'abord, son image dans la ville ensuite
-const stackL=hide=>[['haut','Modèle','la ville et ses habitants'],['ctx','Contexte','l’immeuble des archives'],['mem','Mémoire','la capacité de la centrale'],['lig','Bande passante','le débit de la ligne'],['sortie','Token','ce qui sort par la porte']].map(([k,n,s])=>({k,n,s,hide:hide&&!D.seen.has(k)}));
+// L'index de la ville, numéroté dans l'ordre des séquences qui suivent : 0:08, 0:20, 0:28, 0:35, 0:43
+const stackL=hide=>[['sortie','Token','ce qui sort par la porte'],['mem','Mémoire','la capacité de la centrale'],['ctx','Contexte','l’immeuble des archives'],['haut','Modèle','la ville et ses habitants'],['lig','Bande passante','le débit de la ligne']].map(([k,n,s])=>({k,n,s,hide:hide&&!D.seen.has(k)}));
 const full={st:'city',x:-1.2,y:1.6,z:1.2,az:-.42,el:.35,r:59,off:.19,oy:.045},wide={st:'city',x:-10,y:2.2,z:-5,az:-.1,el:.36,r:80,off:.18,oy:.05},
  low={st:'city',x:.4,y:1.5,z:7.2,az:.5,el:.2,r:23,off:.05,oy:.07},arch={st:'city',x:12,y:3.4,z:2.6,az:-.38,el:.2,r:28,off:.13,oy:.07,fog:.7},gauge={st:'city',x:-10,y:2.6,z:4,az:-.75,el:.26,r:37,off:.2,oy:.08};
 const trail={st:'trail',x:.4,y:0,z:.4,az:-.35,el:.72,r:36,off:.17,oy:.02},race={st:'gal',x:-.6,y:.4,z:-2.6,az:-.2,el:.62,r:40,off:.16,oy:.09};
+// Élément de l'index éclairé à l'ouverture. 0 ou 6 : tout est allumé
+const FOC=stackL().map(l=>l.k);
 const MOTS={moe:3,deep:4},compte=k=>D.mots[k]&&D.mots[k]<=MOTS[k]?`Mot ${D.mots[k]} sur ${MOTS[k]}. `:'',HUE={bleu:'#4a9bff',gris:'#c3ccd8',vide:'#a874ff'},hue=(n,i)=>HUE[n]||['#ff8a5c','#ffc04a','#ff5f8f'][i],pct=(w,i)=>Math.round(w[i]/w.reduce((a,b)=>a+b,0)*100);
 const words=()=>(cand()||[]).map(([n],i)=>({k:'p'+i,n,s:pct(D.w,i)+' % de chances'+(D.hit==i&&D.was!==undefined?' (+'+(pct(D.w,i)-D.was)+')':D.pick==i?', choisi':''),quick:1,up:D.hit==i||D.pick==i,col:D.votes[i]||D.pick==i?hue(n,i):''}));
 const pc=x=>Math.round(x*100)+' %';
 const VIEWS={
- promenade:s=>[[{st:'hook',x:0,y:.2,z:0,az:-1.85,el:.22,r:13.6,off:0,photo:1},[]],[{...full,r:46,el:.3,az:-.7,off:0},[]],[low,[],'wifi'],[{st:'two',x:3.4,y:1.4,z:-5,az:-.527,el:.06,r:42,both:1,off:.06},[{k:'cloud',n:'Le cloud',s:'le modèle de quelqu’un d’autre',wy:.46},{k:'loc',n:'En local',s:'le modèle sur ma machine'}]],[full,stackL()]][s],
+ promenade:s=>[[{st:'hook',x:0,y:.2,z:0,az:-1.85,el:.22,r:13.6,off:0,photo:1},[]],[{...full,r:46,el:.3,az:-.7,off:0},[]],[low,[],'wifi'],[{st:'two',x:3.4,y:1.4,z:-5,az:-.527,el:.06,r:42,both:1,off:.06},[{k:'cloud',n:'Le cloud',s:'le modèle de quelqu’un d’autre',wy:.46},{k:'loc',n:'En local',s:'le modèle sur ma machine'}]],[{...full,idx:1,foc:FOC[D.foc-1]},stackL()]][s],
  foule:s=>s==0?[{st:'trail',x:-2,y:.3,az:-.19,el:.6,r:32,off:.03},[],'']:s==5?[low,[{k:'mot',n:'Token',s:'un bout de mot, il sort du modèle',wy:.71}],'']:[trail,words(),'words'],
  memoire:s=>{const u=use('mem');return[{...full,r:56,mode:'mem'},[{k:'mem',n:'Mémoire',s:'la capacité de la centrale'},{k:'jm',n:'Modèle : '+pc(u.model),s:'ce que consomme la ville',quick:1},{k:'jc',n:'Contexte : '+pc(u.ctx),s:'ce que réservent les archives',quick:1}],s==0?'':'ctx']},
  kv:s=>[{...arch,mode:'kv'},s==0?[{k:'ctx',n:'Contexte',s:'le nombre d’étages construits'},{k:'kvc',n:'KV cache',s:'les étages déjà remplis'}]:[{k:'ctx',n:'Contexte',s:nf(D.res*4096)+' tokens au maximum',quick:1},{k:'kvc',n:'KV cache',s:nf(D.fill*4096)+' tokens rangés',quick:1}],s==0?'cmp':s==1?'reread':'res'],
  quantization:()=>[{...full,x:-5.25,z:3.3,az:-.547,el:.243,r:36.6,off:.13,mode:'q'},[{k:'haut',n:'9 milliards',s:'de paramètres, avant comme après',wy:.19},{k:'jm',n:'Mémoire : '+nf(9*D.bits/8)+' Go',s:'à '+D.bits+' bits par paramètre',quick:1,wy:.735}],'bits'],
  ligne:()=>[D.q35?{...race,z:.6,r:56}:race,[{k:'cab',n:'Bande passante',s:'la même ligne pour tous'},...RACE.map((n,j)=>({k:'r'+j,n:n+' milliards',s:n+' tours par mot'})),...(D.q35?[{k:'r2',n:'Qwen4 35B',s:'35 tours, 3 par mot'}]:[])],'gal'],
  quartiers:s=>s==0?[{...full,r:52},[{k:'haut',n:'Qwen4 35B',s:'35 milliards de paramètres'}],'surprise']:s<4?[{st:'city',x:0,y:.6,z:.4,az:-.2,el:.85,r:47,off:.2,oy:.05,mode:'moe'},[{k:'ville',n:'257 experts',s:'9 allumés à chaque mot',wy:.6}],s==1?'':'moe']:[{...wide,mode:'deep'},[{k:'near',n:'VRAM',s:'générateur en ville, très rapide'},{k:'reg',n:'RAM',s:'centrale régionale, moins rapide'},{k:'dam',n:'SSD',s:'barrage lointain, lent'}],'deep'],
- recit:()=>[full,stackL(true),'recit'],
+ recit:()=>[{...full,idx:1},stackL(true),'recit'],
  choisir:s=>s==0?[full,stackL(),'fit0']:s==1?[{...gauge,mode:'fit'},[{k:'mem',n:'Mémoire',s:D.mem+' Go',quick:1},{k:'jm',n:'Fit : '+pc(FITM[D.fm].go/D.mem),s:FITM[D.fm].n,quick:1}],'fit1']:s==2?[{st:'city',x:-10.6,y:.8,z:1.8,az:.12,el:.3,r:23,off:.2,oy:.06,mode:'speed'},[{k:'lig',n:'Speed',s:'débit de la ligne ÷ poids',wy:.66}],'fit2']:s==3?[{...full,r:56,mode:'q'},[{k:'haut',n:'Quality',s:'même modèle, plus ou moins arrondi',wy:.22},{k:'jm',n:nf(9*D.bits/8)+' Go',s:D.bits+' bits',quick:1}],'fit3']:s==4?[{...arch,mode:'ctx'},[{k:'ctx',n:'Context',s:nf(D.res*4096)+' tokens',quick:1}],'fit4']:[{...gauge,mode:'fit'},[{k:'mem',n:'Machine simulée',s:D.mem+' Go',quick:1},{k:'jm',n:'Fit : '+pc(FITM[D.fm].go/D.mem),s:FITM[D.fm].n,quick:1}],'fit1'],
  installer:s=>s<2?[{...low,r:26},[],'cmd']:[{...wide,x:-9,z:-2.5,r:64,off:.2,mode:'gpu'},[{k:'near',n:'VRAM : '+D.gpu+' %',s:'générateur en ville, rapide',quick:1},{k:'reg',n:'RAM : '+(100-D.gpu)+' %',s:'centrale régionale, plus lente',quick:1}],s==2?'log':'gpu'],
  relier:s=>s<2?[{st:'two',x:2.4,y:1.2,z:-3.08,az:-.214,el:.06,r:40,off:.07},[{k:'cloud',n:'Le cloud',s:'le modèle de quelqu’un d’autre',wy:.5},{k:'loc',n:'En local',s:'mon modèle',wy:.655},{k:'edit',n:'Mon éditeur',s:D.local?'localhost:8080/v1':'adresse distante',quick:1,wy:.745}],'addr']:s<4?[{...arch,mode:'kv'},[{k:'ctx',n:'Contexte',s:nf(D.res*4096)+' tokens au maximum',quick:1},{k:'kvc',n:'KV cache',s:s==2?'l’éditeur l’a déjà bien rempli':'le début n’est pas relu'}],'res']:[{st:'two',x:2.4,y:1.2,z:-3.08,az:-.214,el:.06,r:40,off:.07,both:1},[{k:'cloud',n:'Un outil en ligne',s:'l’information sort'},{k:'loc',n:'En local',s:'mon modèle',wy:.655}],''],
  verifier:s=>s==1?[{...trail},words(),'temp']:s==2?[{...arch,mode:'kv'},[{k:'kvc',n:'KV cache',s:'le document y est rangé'}],'']:[{...trail,lie:1},[{k:'vide',n:'Hallucination',s:'très probable, et faux'}],s==3?'tasks':''],
- finale:s=>s==0?[full,stackL()]:s==1?[{...full,off:0,r:62,oy:.1},[],'card']:[{st:'hook',x:0,y:.2,z:0,az:-1.85,el:.22,r:13.6,off:0,photo:1},[]],
- reserve:()=>[{...wide,az:-.3},stackL()]
+ finale:s=>s==0?[{...full,idx:1},stackL()]:s==1?[{...full,off:0,r:62,oy:.1},[],'card']:[{st:'hook',x:0,y:.2,z:0,az:-1.85,el:.22,r:13.6,off:0,photo:1},[]],
+ reserve:()=>[{...wide,idx:1,az:-.3},stackL()]
 };
 /* ---------- Commandes des démos ---------- */
 const CMD='llama-server -hf ggml-org/Qwen4-35B-A3B-GGUF:Q2_K --port 8080';
@@ -55,5 +58,7 @@ const CTL={
 };
 // Séquence quantization : les flèches haut et bas parcourent d'abord 16, 8, 4, 2 bits, puis les moments
 const bitKey=(d,rep)=>{if(S[cur].id!='quantization')return false;const B=[16,8,4,2],n=B[B.indexOf(D.bits)+d];if(!n)return rep;if(!rep){act('b'+n);document.activeElement?.blur()}return true};
+// Ouverture, dernier moment : les flèches haut et bas parcourent l'index, un élément éclairé à la fois
+const focKey=(d,rep)=>{if(S[cur].id!='promenade'||step!=4)return false;const n=D.foc+d;if(n<0||n>FOC.length+1)return d>0;if(!rep){D.foc=n;show()}return true};
 // Séquence MoE : la flèche bas tire le mot suivant (3 fois, puis 4 fois avec les trois sources), puis passe au moment suivant
 const motKey=rep=>{const v=S[cur].id=='quartiers'&&VIEWS.quartiers(step)[2];if(!MOTS[v]||D.mots[v]>=MOTS[v])return rep&&S[cur].id=='quartiers';if(!rep){act('draw');document.activeElement?.blur()}return true};

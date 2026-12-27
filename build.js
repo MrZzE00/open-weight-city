@@ -1,4 +1,4 @@
-// Assemble les fichiers de src/ en une seule page : index.html
+// Assemble les fichiers de src/ en une seule page, index.html, qui s'ouvre sans connexion
 //   node build.js          fabrique index.html
 //   node build.js --check  vérifie qu'index.html correspond bien aux sources
 const fs = require('fs'), path = require('path');
@@ -8,10 +8,13 @@ const sequences = src('sequences.json');
 JSON.parse(sequences); // une erreur de syntaxe s'arrête ici, avant de casser la page
 
 const parties = {
+  POLICE_INTER: src('tiers/inter.woff2', 'base64'),
+  POLICE_MONO: src('tiers/jetbrains-mono.woff2', 'base64'),
   STYLE: src('style.css'),
   MODELE_HUMAIN: src('modeles/human.bin', 'base64'),
   MODELE_FOURMI: src('modeles/ant.bin', 'base64'),
   SEQUENCES: sequences,
+  THREE: src('tiers/three.min.js'),
   ETAT: src('etat.js'),
   SCENE: src('scene.js'),
   VUES: src('vues.js'),

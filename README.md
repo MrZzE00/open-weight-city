@@ -17,12 +17,13 @@ La ville est le modèle, son réseau électrique est la machine.
 
 ## Présenter
 
-Ouvrir `index.html` dans un navigateur récent. Il faut une connexion à l'ouverture : three.js et les polices viennent d'internet.
+Ouvrir `index.html` dans un navigateur récent. Aucune connexion n'est nécessaire : three.js, les polices et les modèles 3D sont dans le fichier.
 
 | Touche | Effet |
 |---|---|
 | ← → | Séquence précédente, suivante |
 | ↑ ↓ | Moment précédent, suivant |
+| ↓ ↑ à la fin de l'ouverture | Index : éclaire un élément à la fois, de 01 à 05, puis tout |
 | ↓ dans la quantization | 16, 8, 4 puis 2 bits, avant de passer au moment suivant |
 | ↓ dans le MoE | Mot suivant : 3 fois à « Neuf numéros », 4 fois à « Trois sources d'électricité » |
 | Espace, page suivante | Avancer pas à pas (télécommande) |
@@ -45,6 +46,7 @@ Les notes de l'orateur sont dans la page. Quiconque a le fichier peut les lire.
 | `src/etat.js`, `src/app.js` | État des démos, boutons, clavier, chronomètre |
 | `src/style.css`, `src/page.html` | Présentation et squelette de la page |
 | `src/modeles/` | Modèles 3D animés et scripts qui les génèrent |
+| `src/tiers/` | three.js r160, polices Inter et JetBrains Mono, avec leurs licences. Ne pas modifier |
 
 ```sh
 npm run build    # fabrique index.html
@@ -61,7 +63,7 @@ npx playwright install chromium
 npm test
 ```
 
-Environ 5 minutes sans carte graphique. Les tests ouvrent chaque moment, cliquent sur tous les boutons, vérifient le zoom et le clavier, et cherchent les pixels invalides qui feraient clignoter l'image. Ils ne mesurent pas la fluidité : elle se juge sur la machine de présentation.
+Environ 5 minutes sans carte graphique. Les tests tournent réseau coupé et échouent si la page demande quoi que ce soit à internet. Ils vérifient que three.js et les polices se chargent, ouvrent chaque moment, cliquent sur tous les boutons, vérifient le zoom et le clavier, et cherchent les pixels invalides qui feraient clignoter l'image. Ils ne mesurent pas la fluidité : elle se juge sur la machine de présentation.
 
 ## Régénérer les modèles 3D
 
@@ -80,5 +82,6 @@ Version de mpfb2 utilisée : `30c159e4632ce72a6c0c6ec9650987cf432608cc`.
 ## Crédits
 
 - [three.js](https://threejs.org) r160, licence MIT
+- Polices [Inter](https://github.com/rsms/inter) et [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono), licence SIL OFL 1.1, version latine servie par Google Fonts
 - Corps humains : données de [MakeHuman / MPFB](https://github.com/makehumancommunity/mpfb2), licence CC0
 - Fourmis, ville et textures : générées par les scripts de ce dépôt

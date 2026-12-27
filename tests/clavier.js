@@ -18,6 +18,22 @@ test('clavier quantization', async () => {
   } finally { await fermer(); }
 });
 
+test('clavier index de l’ouverture', async () => {
+  const { page, erreurs, fermer } = await ouvrir({ ancre: '#promenade' });
+  try {
+    await page.waitForTimeout(1500);
+    await page.evaluate(() => document.querySelector('#steps [data-s="4"]').click());
+    const vu = () => page.waitForTimeout(300).then(() => page.$eval('#labs', x => [...x.children].findIndex(y => y.classList.contains('on')) + 1));
+    egal(await page.$$eval('#labs b', x => x.map(y => y.textContent)), ['Token', 'Mémoire', 'Contexte', 'Modèle', 'Bande passante'], 'ordre des séquences');
+    const vus = [await vu()];
+    for (let i = 0; i < 7; i++) { await page.keyboard.press('ArrowDown'); vus.push(await vu()); }
+    egal(vus, [0, 1, 2, 3, 4, 5, 0, 0], 'flèche bas');
+    await page.keyboard.press('ArrowUp');
+    egal(await vu(), 5, 'flèche haut');
+    egal(erreurs, [], 'erreurs JavaScript');
+  } finally { await fermer(); }
+});
+
 test('clavier MoE', async () => {
   const { page, erreurs, fermer } = await ouvrir({ ancre: '#quartiers' });
   try {

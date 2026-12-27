@@ -13,7 +13,7 @@ $('ctl').oninput=e=>{const i=e.target;if(['ctx','gpu','res'].includes(i.id)){D[i
 let labKey='';
 const labs=()=>{const v=VIEWS[S[cur].id](step),k=JSON.stringify(v[1]),fresh=cur+'/'+v[1].map(l=>l.k+!!l.hide).join();if(k===labs.k)return;const same=fresh===labKey;labKey=fresh;labs.k=k;G?.setLabels(same?v[1].map(l=>({...l,quick:2})):v[1])};
 // En entrant dans une démo, on remet l'état attendu
-const enter=()=>{const k=S[cur].id+step;if(enter.k===k)return;if(S[cur].id=='quantization'&&!/^quantization/.test(enter.k))D.bits=16;if(S[cur].id=='quartiers'&&!/^quartiers/.test(enter.k))D.mots={moe:0,deep:0};enter.k=k;const i=k;if(i=='quartiers2')D.mots.moe=0;if(i=='quartiers4'){D.mots.deep=0;draw9()}if(i=='relier2')Object.assign(D,{res:12,fill:9});if(i=='verifier1'||i=='foule1'){D.words=[];load()}else if(D.pick>=0)load();if(i=='installer3')D.gpu=30;if(i=='installer2')D.gpu=100};
+const enter=()=>{const k=S[cur].id+step;if(enter.k===k)return;if(S[cur].id=='quantization'&&!/^quantization/.test(enter.k))D.bits=16;if(S[cur].id=='quartiers'&&!/^quartiers/.test(enter.k))D.mots={moe:0,deep:0};enter.k=k;const i=k;D.foc=0;if(i=='quartiers2')D.mots.moe=0;if(i=='quartiers4'){D.mots.deep=0;draw9()}if(i=='relier2')Object.assign(D,{res:12,fill:9});if(i=='verifier1'||i=='foule1'){D.words=[];load()}else if(D.pick>=0)load();if(i=='installer3')D.gpu=30;if(i=='installer2')D.gpu=100};
 const show=()=>{enter();const s=S[cur],v=VIEWS[s.id](step),st=s.steps[step];G?.setView(v[0]);labs();
  const c=v[2]?CTL[v[2]]():'';if(show.c!==c){$('ctl').innerHTML=show.c=c;$('ctl').hidden=!c}
  $('head').firstElementChild.style.visibility=v[0].photo?'hidden':'';
@@ -32,7 +32,7 @@ document.querySelector('nav').innerHTML=S.map((s,i)=>`<button data-i="${i}" titl
 document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
 $('steps').onclick=e=>{const b=e.target.closest('button');if(b)go(cur,+b.dataset.s)};
 document.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>G?.zoom(+b.dataset.z));$('zr').onclick=()=>G?.unzoom();
-addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.matches('input'))return;const k=e.key,f={'+':()=>G?.zoom(.7),'=':()=>G?.zoom(.7),'-':()=>G?.zoom(1.43),'0':()=>G?.unzoom(),ArrowRight:()=>go(cur+1),ArrowLeft:()=>go(cur-1),ArrowDown:()=>bitKey(1,e.repeat)||motKey(e.repeat)||go(cur,step+1),ArrowUp:()=>bitKey(-1,e.repeat)||go(cur,Math.max(0,step-1)),PageDown:()=>flow(1),PageUp:()=>flow(-1),n:solo,N:solo}[k]||(k==' '&&!e.target.closest('button,summary')?()=>flow(1):null);if(f){e.preventDefault();f()}});
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.matches('input'))return;const k=e.key,f={'+':()=>G?.zoom(.7),'=':()=>G?.zoom(.7),'-':()=>G?.zoom(1.43),'0':()=>G?.unzoom(),ArrowRight:()=>go(cur+1),ArrowLeft:()=>go(cur-1),ArrowDown:()=>focKey(1,e.repeat)||bitKey(1,e.repeat)||motKey(e.repeat)||go(cur,step+1),ArrowUp:()=>focKey(-1,e.repeat)||bitKey(-1,e.repeat)||go(cur,Math.max(0,step-1)),PageDown:()=>flow(1),PageUp:()=>flow(-1),n:solo,N:solo}[k]||(k==' '&&!e.target.closest('button,summary')?()=>flow(1):null);if(f){e.preventDefault();f()}});
 const solo=()=>{const s=document.body.classList.toggle('solo');$('toggle').setAttribute('aria-pressed',!s);if(go.ran)show()};$('toggle').onclick=solo;
 $('full').onclick=()=>{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen())?.catch(()=>{$('full').textContent='Plein écran indisponible'})};
 // Chrono
