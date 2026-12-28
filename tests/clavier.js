@@ -1,4 +1,4 @@
-// Flèche bas : bits de la quantization, puis mots du MoE (3) et des trois sources (4)
+// Flèche bas : bits de la quantization, puis mots du MoE (3) et des trois sources (3)
 const { ouvrir, egal, test } = require('./outils');
 
 test('clavier quantization', async () => {
@@ -43,8 +43,8 @@ test('clavier MoE', async () => {
       await page.keyboard.press('ArrowDown');
       vus.push(await page.evaluate(() => document.querySelector('#ctl small')?.textContent.match(/Mot (\d sur \d)/)?.[1] ?? '-'));
     }
-    // Deux moments d'introduction, 3 mots, « 257 quartiers », « Trois sources », 4 mots, puis la suite
-    egal(vus, ['-', '-', '1 sur 3', '2 sur 3', '3 sur 3', '3 sur 3', '-', '1 sur 4', '2 sur 4', '3 sur 4', '4 sur 4', '4 sur 4'], 'compteur');
+    // Deux moments d'introduction, 3 mots, « 257 quartiers », « Trois sources », 3 mots, puis la suite
+    egal(vus, ['-', '-', '1 sur 3', '2 sur 3', '3 sur 3', '3 sur 3', '-', '1 sur 3', '2 sur 3', '3 sur 3', '3 sur 3', '3 sur 3'], 'compteur');
     egal(erreurs, [], 'erreurs JavaScript');
   } finally { await fermer(); }
 });

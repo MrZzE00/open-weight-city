@@ -23,6 +23,11 @@ Ouvrir `index.html` dans un navigateur récent. Aucune connexion n'est nécessai
 |---|---|
 | ← → | Séquence précédente, suivante |
 | ↑ ↓ | Moment précédent, suivant |
+| ↓ à la mémoire, deuxième moment | Contexte doublé jusqu’à la panne, puis modèle quantizé |
+| ↓ au KV cache, deuxième moment | Un mot de plus et le calcul des lectures, jusqu’à 9 |
+| ↓ au KV cache, troisième moment | Tokens lus doublés jusqu’à la limite, avec la taille du KV cache |
+| ↓ dans LLMfit | Mémoire, modèle puis applications une à une ; au dernier moment, 16, 24 puis 32 Go |
+| ↓ dans Token, au calcul | CPU seul, puis avec le GPU |
 | ↓ au geste 4 | Message clair puis ambigu, puis seuils de décision à 50, 80 et 95 % |
 | ↓ dans la vitesse | Course à l'arrêt puis départ, formule, ligne × 2, retour, Qwen4 35B |
 | ↓ ↑ à la fin de l'ouverture | Index : éclaire un élément à la fois, de 01 à 05, puis tout |

@@ -207,11 +207,12 @@ diffuseColor.rgb=vC*mix(.97,tex,nr)*ln*(.45+.55*smoothstep(0.,.6,vWP.y));bW=side
    set(q,dt){lv=q;uG.forEach((u,i)=>{const t=i==q?1:0;u.value=calm||!X.vx?t:clamp(u.value+(t?1:-1)*dt/1.1,0,1);const on=u.value>.004;if(i)M3[i].visible=on;else city.at.forEach(o=>{if(!M3.includes(o.m))o.m.visible=on})});X.vx=1;const v=uG[3].value>.5;vt.visible=v;quayM.visible=!v}}})();
  const beacon=(()=>{const l=city.list.filter(b=>b.w<.1),b=bits(g,new T.SphereGeometry(.028,8,6),l.length);return t=>{l.forEach((q,i)=>{const on=calm?1:Math.pow(.5+.5*Math.sin(t*2.1+i*1.7),4);b.set(i,q.x,q.y+q.h+.02,q.z,1,red,(.25+2.6*on)*(X.pw??1)*(VX.lv?0:1)*(X.lum>.3?1:.25))});b.done()}})();
  // Faisceaux : visibles seulement au-dessus des quartiers allumés
- const beams=(()=>{const q=new T.CylinderGeometry(.95,.42,1,20,1,true).translate(0,.5,0),m=new T.InstancedMesh(q,new T.ShaderMaterial({transparent:true,depthWrite:false,side:2,blending:T.AdditiveBlending,uniforms:{uE:U.uE},vertexShader:'varying vec3 c,n,e;varying float y;void main(){c=instanceColor;y=position.y;vec4 p=modelViewMatrix*instanceMatrix*vec4(position,1.);n=normalMatrix*mat3(instanceMatrix)*normal;e=-p.xyz;gl_Position=projectionMatrix*p;}',fragmentShader:'uniform float uE;varying vec3 c,n,e;varying float y;void main(){float f=abs(dot(normalize(n),normalize(e)));float a=pow(max(0.,1.-y),2.)*smoothstep(0.,.05,y)*f*f;gl_FragColor=vec4(c*a*(1.-uE),1.);}'}),NP);m.setColorAt(0,cc);m.frustumCulled=false;m.renderOrder=3;g.add(m);
-  return{set(i,x,z,k,c){O.position.set(x,.1,z);O.rotation.set(0,0,0);O.scale.set(1,Math.max(.001,4.6*Math.min(1,k)),1);O.updateMatrix();m.setMatrixAt(i,O.matrix);m.setColorAt(i,cc.copy(c).multiplyScalar(k*.5))},done(on){m.visible=on;m.instanceMatrix.needsUpdate=m.instanceColor.needsUpdate=true}}})();
+ const beams=(()=>{const q=new T.CylinderGeometry(.228,.228,1,24,1,true).translate(0,.5,0),m=new T.InstancedMesh(q,new T.ShaderMaterial({transparent:true,depthWrite:false,side:2,blending:T.AdditiveBlending,uniforms:{uE:U.uE},vertexShader:'varying vec3 c,n,e;varying float y;void main(){c=instanceColor;y=position.y;vec4 p=modelViewMatrix*instanceMatrix*vec4(position,1.);n=normalMatrix*mat3(instanceMatrix)*normal;e=-p.xyz;gl_Position=projectionMatrix*p;}',fragmentShader:'uniform float uE;varying vec3 c,n,e;varying float y;void main(){float f=abs(dot(normalize(n),normalize(e)));float h=1.-smoothstep(.6,1.,y),k=pow(f,12.),a=pow(f,3.);gl_FragColor=vec4((c*a*.8+vec3(1.)*k*.35)*h*(1.-uE),1.);}'}),NP);m.setColorAt(0,cc);m.frustumCulled=false;m.renderOrder=3;g.add(m);
+  return{set(i,x,z,k,c){O.position.set(x,.1,z);O.rotation.set(0,0,0);O.scale.set(1,Math.max(.001,7*Math.min(1,k)),1);O.updateMatrix();m.setMatrixAt(i,O.matrix);m.setColorAt(i,cc.copy(c).multiplyScalar(k*.5))},done(on){m.visible=on;m.instanceMatrix.needsUpdate=m.instanceColor.needsUpdate=true}}})();
  // Dalles de quartier : elles montrent quels quartiers sont allumés, vus d'en haut
  const tile=(()=>{const m=new T.InstancedMesh(box(.9,.05,.9),glowM(),NP);pod.forEach((p,i)=>{O.position.set(p.x,.1,p.z);O.rotation.set(0,0,0);O.scale.setScalar(1);O.updateMatrix();m.setMatrixAt(i,O.matrix);m.setColorAt(i,cc)});m.frustumCulled=false;g.add(m);return m})();
  // La porte : ce qui sort est un token
+ const inW=['Le · 84','ciel · 512','est · 31'].map((t,j)=>{const o=word(g,.75);o.material.map=wordT(t);o.material.depthTest=false;o.position.set(0,1.1,7.5+j*2.1);o.visible=false;return o});
  const doorL=[];
  {const q=new T.Group();q.position.set(0,0,6.6);g.add(q);const l=lampM('#ff6b3d',2.4);for(const x of[-.85,.85])mesh(box(.3,2.5,.4),sombre,q,x),mesh(box(.07,2.4,.07),l,q,x*.78,0,.2);mesh(box(2,.32,.44),sombre,q,0,2.5,0);mesh(box(1.36,.07,.07),l,q,0,2.42,.2);
   mesh(box(2.1,.07,9),quai,g,0,0,10.6);{const l=[];for(let i=0;i<7;i++)for(const x of[-.95,.95])l.push({x,z:7.4+i*1.3,y:-.6,s:1});strew(g,cyl(.07,.08,.62,8),sombre,l)};const d=lampM('#ffb870',1.4);doorL.push([l,2.4],[d,1.4]);for(let i=0;i<9;i++)for(const x of[-1,1])mesh(box(.07,.12,.07),d,g,x,.05,7.2+i*.95)}
@@ -233,8 +234,8 @@ float bo=mix(.78,mix(.35,(.62+.55*h)*(.55+.45*ed),top),nn);float v=mix(.8,mix(.1
  const damP={g:{position:V(-30,0,-24)}};
  const cabN=[-.42,0,.42].map(d=>line(g,[V(-12.8,.7,1.8+d),V(-12,.35,1.8+d),V(-11,.2,1.6+d),V(-9.9,.2,1.4+d)],.13,'#ffb870',2)),cabR=grid(g,[[-18.4,-8.6],[-15.2,-6.9],[-12.2,-5.4],[-9.8,-4.2]],.05,'#69b4ff',5),cabD=grid(g,[[-28,-22.4],[-23.6,-20],[-18.6,-17.4],[-13.6,-14.4],[-9.6,-10.6],[-7.2,-6.4]],.032,'#b48bff',7);
  // La jauge : ce que la centrale peut alimenter, donc la mémoire
- const GX=-12.6,GZ0=5.4,GN=28,GH=.235;mesh(cyl(1.05,1.15,.3),sombre,g,GX,0,GZ0);mesh(cyl(.9,.9,.18),metal,g,GX,GN*GH+.36,GZ0);for(let i=0;i<4;i++){const a=i*Math.PI/2+.8;mesh(cyl(.05,.05,GN*GH+.2,8),metal,g,GX+Math.cos(a)*.86,.25,GZ0+Math.sin(a)*.86)}
- const cell=bits(g,cyl(.68,.68,GH*.66,32),GN);
+ const GX=-12.6,GZ0=5.4,GN=28,GH=.235;const jg=new T.Group();g.add(jg);mesh(cyl(1.05,1.15,.3),sombre,jg,GX,0,GZ0);mesh(cyl(.9,.9,.18),metal,jg,GX,GN*GH+.36,GZ0);for(let i=0;i<4;i++){const a=i*Math.PI/2+.8;mesh(cyl(.05,.05,GN*GH+.2,8),metal,jg,GX+Math.cos(a)*.86,.25,GZ0+Math.sin(a)*.86)}
+ const cell=bits(jg,cyl(.68,.68,GH*.66,32),GN);
 
  /* B. Le carrefour */
  const gt=groups.trail;under.push(mesh(box(20.2,.05,13.4),street(1),gt,.4,0,.5));land(gt,[[-11.5,12.5,-8.5,8.5]],33,{nt:60,hill:.4,free:(x,z)=>!(x>-10&&x<10.8&&z>-6.5&&z<7.6)});const curves=[[-3.1,-3.4],[0,0],[3.1,3.4]].map(([z,e])=>new T.CatmullRomCurve3([V(-6.8,0,.5),V(-4.2,0,-.2),V(-2,0,0),V(.8,0,z*.45),V(3,0,z*.9),V(5.4,0,e)]));
@@ -354,11 +355,11 @@ float n1=fract(sin(dot(gl_FragCoord.xy+h,vec2(12.9898,78.233)))*43758.5),n2=frac
  const size=()=>{const pr=Math.min(devicePixelRatio,1.75)*PR,w=Math.max(8,Math.round(W*pr)),h=Math.max(8,Math.round(H*pr)),s=(t,k)=>t.setSize(Math.max(2,Math.round(w/k)),Math.max(2,Math.round(h/k)));R.setPixelRatio(1);R.setSize(w,h,false);s(rt.main,1);s(rt.refl,2);s(rt.emit,2);s(rt.vol,2);rt.dn.forEach((t,i)=>s(t,4<<i));rt.up.forEach((t,i)=>s(t,4<<i));cam.aspect=W/H};
  new ResizeObserver(()=>{const b=cv.parentElement.getBoundingClientRect();W=b.width;H=b.height;size()}).observe(cv.parentElement);
  const w=(q,x,y,z)=>V(x,y,z).add(q.position);
- const A={sortie:()=>w(g,1,2.3,6.8),mot:()=>w(g,1,1.6,9.2),ville:()=>w(g,5.4,1.6,1),haut:()=>w(g,1.4,3.2,-1.4),mem:()=>w(g,GX+.7,GN*GH+.4,GZ0),jm:()=>w(g,GX+.7,.3+X.gm*GN*GH*.5,GZ0),jc:()=>w(g,GX+.7,.3+(X.gm+X.gc*.5)*GN*GH,GZ0),ctx:()=>w(g,AX+1.2,.3+X.fl*FH,AZ+.6),kvc:()=>w(g,AX+1.2,.3+X.kf*FH*.55,AZ+1.1),lig:()=>w(g,-10.1,.4,1.5),near:()=>w(g,-14.6,2.2,1.8),reg:()=>w(g,-20,2.2,-9.4),dam:()=>w(g,-28,2.6,-23.6),
+ const A={sortie:()=>w(g,1,2.3,6.8),mot:()=>w(g,1,1.6,9.2),ville:()=>w(g,5.4,1.6,1),haut:()=>w(g,1.4,3.2,-1.4),mem:()=>w(g,GX+.7,(GN*GH+.4)*X.gh,GZ0),jm:()=>w(g,GX+.7,(.3+X.gm*GN*GH*.5)*X.gh,GZ0),jc:()=>w(g,GX+.7,(.3+(X.gm+X.gc*.5)*GN*GH)*X.gh,GZ0),ctx:()=>w(g,AX+1.2,.3+X.fl*FH,AZ+.6),kvc:()=>w(g,AX+1.2,.3+X.kf*FH*.55,AZ+1.1),lig:()=>w(g,-10.1,.4,1.5),near:()=>w(g,-14.6,2.2,1.8),reg:()=>w(g,-20,2.2,-9.4),calc:()=>view.inf=='cut'?w(g,1.6,.8,9.6):w(g,8.6,1.2,-.4),dam:()=>w(g,-28,2.6,-23.6),
   p0:()=>w(gt,6.4,1.6,-3.4),p1:()=>w(gt,6.4,1.6,0),p2:()=>w(gt,6.4,1.6,3.4),vide:()=>w(gt,6.3,.05,0),
   r0:()=>w(gg,rows[0].ex-1,1.2,RZ[0]+.8),r1:()=>w(gg,rows[1].ex-1,1.2,RZ[1]+.8),r2:()=>w(gg,rows[2].ex-1,1.2,RZ[2]+1.6),cab:()=>w(gg,-5,.6,RZ[0]),
   loc:()=>w(g2,-2.2,1.4,3),cloud:()=>W<640?w(g2,7,5,-14):w(g2,15,6,-12),edit:()=>w(g2,-4.4,1.1,7)};
- X.gm=X.gc=.3;X.fl=6;X.kf=3;X.lum=.9;
+ X.gm=X.gc=.3;X.gh=1;X.fl=6;X.kf=3;X.lum=.9;
  // Index de l'ouverture : l'élément choisi ressort, les autres baissent. F[clé] = facteur de lumière
  const F={haut:1,ctx:1,mem:1,lig:1,sortie:1,autre:1};
  const step3=dt=>{
@@ -368,7 +369,7 @@ float n1=fract(sin(dot(gl_FragCoord.xy+h,vec2(12.9898,78.233)))*43758.5),n2=frac
   if(near('city')){
    // Consommation affichée par la jauge : part du modèle, puis part du contexte
    const foc=view.foc;for(const k in F)F[k]=damp(F[k],!foc?1:foc==k?(k=='lig'?3:1.25):.16,7,dt);doorL.forEach(([l,v])=>l.emissiveIntensity=v*F.sortie);
-   const u=use(m);X.gm=damp(X.gm,u.model,5,dt);X.gc=damp(X.gc,u.ctx,5,dt);const over=u.model+u.ctx>1.001,fl=over?(Math.sin(now*23)*Math.sin(now*7)>.55&&live?.35:.03):1;X.pw=over?fl:damp(X.pw??1,1,5,dt);
+   X.gh=damp(X.gh,m=='fit'?(D.mem?D.mem/32:.08):1,5,dt);jg.scale.y=X.gh;const u=use(m);X.gm=damp(X.gm,u.model,5,dt);X.gc=damp(X.gc,u.ctx,5,dt);const over=u.model+u.ctx>1.001,fl=over?(Math.sin(now*23)*Math.sin(now*7)>.55&&live?.35:.03):1;X.pw=over?fl:damp(X.pw??1,1,5,dt);
    for(let i=0;i<GN;i++){const f=(i+.5)/GN,a=f<X.gm,b=!a&&f<X.gm+X.gc,hot=m=='kv'&&b&&f>X.gm+X.gc*u.fill;cell.set(i,GX,.34+i*GH,GZ0,1,over?C('#ff2a12'):a?warm:b?orange:blue,(over?1.5:a?1.1:b?(hot?.22:1.5):.035)*F.mem)}cell.done();
    const nf=m=='mem'?D.ctx:m=='kv'||m=='ctx'?D.res:6,kf=m=='kv'||m=='ctx'?D.fill:m=='mem'?1:3;X.fl=damp(X.fl,nf,6,dt);X.kf=damp(X.kf,kf,6,dt);
    for(let i=0;i<17;i++){const s=clamp(X.fl-i+(i==0?1:0),0,1),f=clamp(X.kf-i,0,1);if(i<16)floors.set(i,AX,.37+i*FH,AZ,clamp(X.fl-i,0,1),cB.copy(blue).lerp(orange,f),(f>.5?1.25:.09)*X.pw*F.ctx);slabs.set(i,AX,.3+i*FH,AZ,i<=X.fl+.01?Math.max(s,i<=X.fl?1:0):0,white,.05*X.pw*F.ctx)}floors.done();slabs.done();colA.scale.y=Math.max(.01,X.fl*FH);beacon(now);
@@ -376,15 +377,20 @@ float n1=fract(sin(dot(gl_FragCoord.xy+h,vec2(12.9898,78.233)))*43758.5),n2=frac
    // Quartiers
    const moe=m=='moe'||m=='deep',set=new Map(moe?D.awake.map((x,i)=>[x,i]):[]),el=now-drawT;U.uQ.value=m=='q'&&D.bits<16?Math.min(15,2**D.bits-1):0;
    VX.set(m=='q'?{16:0,8:1,4:2,2:3}[D.bits]:m=='mem'&&D.quant?2:0,dt);
-   const base=moe?.035:m=='speed'?.1:m=='gpu'?.75:m=='kv'||m=='ctx'?.22:.85;X.lum=damp(X.lum,base,4,dt);const act=[0,0,0];let lit=0;
-   pod.forEach((p,i)=>{const src=m=='gpu'?(p.h*100<D.gpu?0:1):p.h<.16?0:p.h<.5?1:2,sc3=[warm,blue,violet][src],on=set.has(i),rdy=on&&(m!='deep'||calm||el>[.2,1.1,2.4][src]);if(on)act[src]=1;if(rdy)lit++;p.l=damp(p.l,rdy?1:0,6,dt);
+   // Inférence : la vague part de la porte, une rangée de quartiers par couche
+   const inf=view.inf,gpu=inf=='loop'||D.sub==1,ik=(inf||'')+D.sub;if(X.ik!==ik){X.ik=ik;X.it=0}X.it=(X.it||0)+dt*live;
+   const cur=calm?(gpu?5:50):inf=='loop'?(X.it*5)%16:gpu?(X.it*8)%18:(X.it*22)%300;
+   const e=$('inf');if(e){const n=calm?3:Math.floor(X.it*5/16)%4,t=['bleu','ce','matin'].slice(0,n).join(' ')+' ...';if(e.textContent!==t)e.textContent=t}
+   const base=inf?.07:moe?.035:m=='speed'?.1:m=='gpu'?.75:m=='kv'||m=='ctx'?.22:.85;X.lum=damp(X.lum,base,4,dt);const act=[0,0,0];let lit=0;
+   pod.forEach((p,i)=>{const src=m=='gpu'?(p.h*100<D.gpu?0:1):p.h<.16?0:p.h<.5?1:2,sc3=[warm,blue,violet][src],on=set.has(i),rdy=on&&(m!='deep'||calm||el>[.2,1.1,2.4][src]);if(on)act[src]=1;if(rdy)lit++;let v=rdy?1:0;if(inf){const row=Math.round(p.z/.92+6.5),L=12-row;if(inf=='cut')v=0;else if(gpu){const q=Math.floor(cur);v=L==q?1:L<q?.04:0}else{const n=L*20+(i%20);v=n<=cur&&n>cur-8?1:n<cur?.04:0}}p.l=damp(p.l,v,inf?14:6,dt);
     const c=cB.copy(m=='deep'||m=='gpu'?sc3:warm).lerp(orange,m=='deep'?0:p.l);city.light(i,c,(X.lum+(m=='deep'?.16:0)+p.l*2.9)*X.pw*F.haut);beams.set(i,p.x,p.z,moe?p.l*X.pw:0,c);
     tile.setColorAt(i,cc.copy(c).multiplyScalar((p.l*2.6+(m=='deep'?.045:m=='gpu'?.05:.006))*X.pw))});city.flush();tile.instanceColor.needsUpdate=true;beams.done(moe);
-   const k=X.pw,gp=D.gpu/100;cabN.forEach(q=>{q.uP.value+=dt*1.6*live;q.uK.value=k*F.lig*(m=='deep'?.25+act[0]*1.3:m=='gpu'?gp*1.4:1)});cabR.forEach(q=>{q.uP.value+=dt*.8*live;q.uK.value=k*(foc=='lig'?F.lig*1.3:F.autre)*(m=='deep'?.2+act[1]*1.6:m=='gpu'?(1-gp)*1.8:.35)});cabD.forEach(q=>{q.uP.value+=dt*.42*live;q.uK.value=k*(foc=='lig'?F.lig*1.3:F.autre)*(m=='deep'?.2+act[2]*2:m=='gpu'?.05:.35)});
+   const k=X.pw,gp=D.gpu/100;cabN.forEach(q=>{q.uP.value+=dt*1.6*live;q.uK.value=k*F.lig*(m=='deep'?.25+act[0]*1.3:m=='gpu'?gp*1.4:1)});cabR.forEach(q=>{q.uP.value+=dt*.8*live;q.uK.value=m=='fit'?.03:k*(foc=='lig'?F.lig*1.3:F.autre)*(m=='deep'?.2+act[1]*1.6:m=='gpu'?(1-gp)*1.8:.35)});cabD.forEach(q=>{q.uP.value+=dt*(m=='fit'&&swap()?1.1:.42)*live;q.uK.value=m=='fit'?(swap()?3:D.mem&&D.fm==2?.9:.05):k*(foc=='lig'?F.lig*1.3:F.autre)*(m=='deep'?.2+act[2]*2:m=='gpu'?.05:.35)});
    regP.core.material.emissiveIntensity=3.2*F.autre;nearP.core.material.emissiveIntensity=3.2*k*Math.max(F.mem,Math.min(1,F.lig))*(m=='gpu'?.3+gp:1);
    // Les habitants SORTENT de la ville. Passé la porte, le groupe est devenu un mot
-   const sp=now*.46*live+4;for(let i=0;i<96;i++){const z=-5.2+((i*.618%1)*19+sp)%19,o=(i*.754%1-.5),s=clamp((z+5.2)*4,0,1)*clamp((13.8-z)*5,0,1);if(z>6.6&&((z-sp)%2.7+2.7)%2.7>1.5)continue;const mx=o*(z>5.4&&z<7.6?1:1.25),my=z>6.15?.07:.12,ms=.3*s*(X.pw<.2?0:1);if(VX.lv==3)VX.steve(mx,my,z,ms,i,z+20,z>6.6);else man(w(g,mx,my,z),V(0,0,1),ms,i,z+20,z>6.6)}
-   outW.forEach((q,j)=>{const s=sp/2.7,f=s-Math.floor(s),n=Math.floor(s)-j,z=7.2+(f+j)*2.7-.75;q.position.set(0,1.05+.0*z,z);q.material.map=wt[((n%9)+9)%9];q.material.opacity=Math.min(1,F.sortie)*clamp((z-6.7)*1.4,0,1)*clamp((13.6-z)*.9,0,1)*(X.pw<.2?0:1);q.visible=q.material.opacity>.01})}
+   const sp=now*.46*live+4;inW.forEach((q,j)=>{q.visible=view.inf=='cut';if(q.visible)for(let i=0;i<6;i++)man(w(g,(i%3-1)*.34,.07,7.5+j*2.1+(i>2?.36:0)),V(0,0,-1),.3,i+j*6,now*.8*live+i,true)});
+   if(!view.inf||view.inf=='loop')for(let i=0;i<96;i++){const z=-5.2+((i*.618%1)*19+sp)%19,o=(i*.754%1-.5),s=clamp((z+5.2)*4,0,1)*clamp((13.8-z)*5,0,1);if(z>6.6&&((z-sp)%2.7+2.7)%2.7>1.5)continue;const mx=o*(z>5.4&&z<7.6?1:1.25),my=z>6.15?.07:.12,ms=.3*s*(X.pw<.2?0:1);if(VX.lv==3)VX.steve(mx,my,z,ms,i,z+20,z>6.6);else man(w(g,mx,my,z),V(0,0,1),ms,i,z+20,z>6.6)}
+   outW.forEach((q,j)=>{if(view.inf){const k=Math.floor((X.it||0)*5/16)%4;q.visible=view.inf=='loop'&&j==0&&k>0;if(q.visible){q.position.set(0,1.05,8.6);q.material.map=wt[2+k];q.material.opacity=1}return}const s=sp/2.7,f=s-Math.floor(s),n=Math.floor(s)-j,z=7.2+(f+j)*2.7-.75;q.position.set(0,1.05+.0*z,z);q.material.map=wt[((n%9)+9)%9];q.material.opacity=Math.min(1,F.sortie)*clamp((z-6.7)*1.4,0,1)*clamp((13.6-z)*.9,0,1)*(X.pw<.2?0:1);q.visible=q.material.opacity>.01})}
   if(near('trail')){cars(now);const lie=!!view.lie,ww=lie?[0,1.7,0]:view.dec||D.w,sum=ww.reduce((a,b)=>a+b,0);
    // En changeant de situation, chacun garde sa place dans la file et glisse vers sa nouvelle avenue : jamais d'attroupement
    if(wasLie!==lie){if(wasLie!==null)walk.forEach(a=>{a.p=a.c;a.b=0;a.c=lie?1:pick(ww)});wasLie=lie;if(lie)calmCrowd()}
