@@ -23,10 +23,12 @@ Ouvrir `index.html` dans un navigateur récent. Aucune connexion n'est nécessai
 |---|---|
 | ← → | Séquence précédente, suivante |
 | ↑ ↓ | Moment précédent, suivant |
+| ↓ au geste 4 | Message clair puis ambigu, puis seuils de décision à 50, 80 et 95 % |
+| ↓ dans la vitesse | Course à l'arrêt puis départ, formule, ligne × 2, retour, Qwen4 35B |
 | ↓ ↑ à la fin de l'ouverture | Index : éclaire un élément à la fois, de 01 à 05, puis tout |
 | ↓ dans la quantization | 16, 8, 4 puis 2 bits, avant de passer au moment suivant |
 | ↓ dans le MoE | Mot suivant : 3 fois à « Neuf numéros », 4 fois à « Trois sources d'électricité » |
-| Espace, page suivante | Avancer pas à pas (télécommande) |
+| Espace, page suivante, page précédente | Télécommande : toutes les sous-étapes, comme ↓ ↑, puis la séquence suivante ou précédente |
 | N | Afficher ou masquer les notes |
 | + - 0 | Zoomer, dézoomer, recadrer |
 

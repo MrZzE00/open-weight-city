@@ -1,7 +1,7 @@
 // Lance tous les tests, trois à la fois : le rendu 3D sans carte graphique est lourd
 const { spawn } = require('child_process'), path = require('path');
 const taches = [
-  ['horsligne'],
+  ['horsligne'], ['telecommande'],
   ['parcours', 0, 2], ['parcours', 2, 2], ['parcours', 4, 1], ['parcours', 5, 3], ['parcours', 8, 3], ['parcours', 11, 3],
   ['zoom', 0, 5], ['zoom', 5, 5], ['zoom', 10, 4], ['clavier'], ['pixels', 'promenade'], ['pixels', 'quantization'],
 ];
