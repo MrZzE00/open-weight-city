@@ -1,6 +1,6 @@
 # open-weight-city
 
-Comprendre l'IA open weight en inférence locale, à travers une ville en 3D. Support interactif d'un talk de 2 h : « Une mégalopole dans mon laptop ».
+Comprendre l'IA open weight en inférence locale, à travers une ville en 3D. Support interactif d'un talk modulable de 45 min à 2 h : « Une mégalopole dans mon laptop ».
 
 La ville est le modèle, son réseau électrique est la machine.
 
@@ -50,7 +50,7 @@ Les notes de l'orateur sont dans la page. Quiconque a le fichier peut les lire.
 | `src/sequences.json` | Titres, horaires, phrases à l'écran et notes de l'orateur |
 | `src/vues.js` | Pour chaque moment : cadrage, étiquettes et démo |
 | `src/scene.js` | La scène 3D : ville, eau, foule, fourmis, lumières et rendu |
-| `src/etat.js`, `src/app.js` | État des démos, boutons, clavier, chronomètre |
+| `src/etat.js`, `src/app.js` | État des démos, boutons, clavier |
 | `src/style.css`, `src/page.html` | Présentation et squelette de la page |
 | `src/modeles/` | Modèles 3D animés et scripts qui les génèrent |
 | `src/tiers/` | three.js r160, polices Inter et JetBrains Mono, avec leurs licences. Ne pas modifier |

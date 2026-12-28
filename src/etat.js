@@ -1,7 +1,7 @@
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const S=JSON.parse($('data').textContent),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const min=s=>{const[a,b]=s.split(':');return a*60+ +b},clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 let cur=0,step=0;
 // État des démos
 const D={wifi:true,w:[62,26,12],words:[],mots:{moe:0,deep:0},votes:[0,0,0],hit:-1,pick:-1,ctx:1,quant:false,lanes:1,q35:false,res:12,fill:3,rn:3,bits:16,awake:[],draws:0,seen:new Set(),mem:0,fm:-1,proc:[],temp:1,gpu:100,local:false,foc:0,sub:0,run:true};
