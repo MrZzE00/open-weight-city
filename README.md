@@ -17,7 +17,7 @@ La ville est le modèle, son réseau électrique est la machine.
 
 ## Présenter
 
-Ouvrir `index.html` dans un navigateur récent. Aucune connexion n'est nécessaire : three.js, les polices et les modèles 3D sont dans le fichier.
+`npm run build` fabrique `orateur.html`, la version de scène avec les notes. L'ouvrir dans un navigateur récent. Aucune connexion n'est nécessaire : three.js, les polices et les modèles 3D sont dans le fichier.
 
 | Touche | Effet |
 |---|---|
@@ -39,11 +39,11 @@ Ouvrir `index.html` dans un navigateur récent. Aucune connexion n'est nécessai
 
 À la souris : la molette zoome, glisser tourne la vue, Maj + glisser la déplace.
 
-Les notes de l'orateur sont dans la page. Quiconque a le fichier peut les lire.
+`index.html` est la version en ligne, pour le public : sans les notes, avec des boutons Précédent et Suivant. `orateur.html` n'est pas envoyé dans le dépôt. Les notes restent lisibles dans `src/sequences.json` : si le dépôt est public, elles le sont aussi.
 
 ## Modifier
 
-`index.html` est fabriqué à partir de `src/`. Ne pas le modifier à la main.
+`index.html` et `orateur.html` sont fabriqués à partir de `src/`. Ne pas les modifier à la main.
 
 | Fichier | Contenu |
 |---|---|
@@ -56,7 +56,7 @@ Les notes de l'orateur sont dans la page. Quiconque a le fichier peut les lire.
 | `src/tiers/` | three.js r160, polices Inter et JetBrains Mono, avec leurs licences. Ne pas modifier |
 
 ```sh
-npm run build    # fabrique index.html
+npm run build    # fabrique index.html et orateur.html
 npm run check    # vérifie qu'index.html correspond à src/
 ```
 

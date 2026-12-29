@@ -26,15 +26,18 @@ const go=(i,k=0,hash=true)=>{i=clamp(i,0,S.length-1);const n=i!==cur||!go.ran;go
   document.querySelector('aside').scrollTop=0;if(hash&&location.hash.slice(1)!==s.id)location.hash=s.id}
  document.querySelectorAll('#steps button').forEach((b,j)=>j==step?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
  document.querySelectorAll('nav button').forEach((b,j)=>{b.className=j<i?'done':'';if(j==i){b.setAttribute('aria-current','page');b.style.setProperty('--p',(step+1)/s.steps.length*100+'%');const nv=b.parentElement;nv.scrollTo({left:b.offsetLeft-nv.clientWidth/2+b.clientWidth/2,behavior:calm?'auto':'smooth'})}else b.removeAttribute('aria-current')});
+ $('ou').textContent=`${s.short} ${step+1}/${s.steps.length}`;$('prec').disabled=!i&&!step;$('suiv').disabled=i==S.length-1&&step==s.steps.length-1;
  show()};
 const flow=d=>step+d>=S[cur].steps.length?cur<S.length-1&&go(cur+1):step+d<0?cur&&go(cur-1,-1):go(cur,step+d);
 document.querySelector('nav').innerHTML=S.map((s,i)=>`<button data-i="${i}" title="${esc(s.title)}">${esc(s.short)}</button>`).join('');
 document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
 $('steps').onclick=e=>{const b=e.target.closest('button');if(b)go(cur,+b.dataset.s)};
 document.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>G?.zoom(+b.dataset.z));$('zr').onclick=()=>G?.unzoom();
+// Version publique : au doigt ou à la souris, mêmes pas que la télécommande
+$('suiv').onclick=()=>sub(1,false)||flow(1);$('prec').onclick=()=>sub(-1,false)||back(()=>flow(-1));
 // Télécommande : mêmes sous-étapes que les flèches, puis le moment, puis la séquence. Un appui long est ignoré.
 addEventListener('keydown',e=>{const next=()=>sub(1,e.repeat)||e.repeat||flow(1),prev=()=>sub(-1,e.repeat)||e.repeat||back(()=>flow(-1));if(e.ctrlKey||e.metaKey||e.altKey||(e.target.matches('input')&&!e.key.startsWith('Page')&&!(['memoire','kv'].includes(S[cur].id)&&[' ','ArrowDown','ArrowUp'].includes(e.key))))return;const k=e.key,f={'+':()=>G?.zoom(.7),'=':()=>G?.zoom(.7),'-':()=>G?.zoom(1.43),'0':()=>G?.unzoom(),ArrowRight:()=>go(cur+1),ArrowLeft:()=>go(cur-1),ArrowDown:()=>sub(1,e.repeat)||go(cur,step+1),ArrowUp:()=>sub(-1,e.repeat)||back(()=>go(cur,Math.max(0,step-1))),PageDown:next,PageUp:prev,n:solo,N:solo}[k]||(k==' '&&!e.target.closest('button,summary')?next:null);if(f){e.preventDefault();f()}});
-const solo=()=>{const s=document.body.classList.toggle('solo');$('toggle').setAttribute('aria-pressed',!s);if(go.ran)show()};$('toggle').onclick=solo;
+const solo=()=>{if(document.body.classList.contains('public'))return;const s=document.body.classList.toggle('solo');$('toggle').setAttribute('aria-pressed',!s);if(go.ran)show()};$('toggle').onclick=solo;
 $('full').onclick=()=>{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen())?.catch(()=>{$('full').textContent='Plein écran indisponible'})};
 addEventListener('hashchange',()=>{const i=S.findIndex(s=>s.id===location.hash.slice(1));if(i>=0&&i!==cur)go(i,0,false)});
 const start=d=>{d=d||{};if(d.solo)solo();draw9();const i=S.findIndex(s=>s.id===location.hash.slice(1));go(d.cur??Math.max(0,i),d.step||0,false)};

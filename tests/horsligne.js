@@ -2,7 +2,7 @@
 const { ouvrir, egal, test } = require('./outils');
 
 test('hors ligne', async () => {
-  const { page, erreurs, fermer } = await ouvrir();
+  const { page, erreurs, fermer } = await ouvrir({ fichier: 'index.html' });
   try {
     await page.waitForTimeout(1500);
     const etat = await page.evaluate(async () => {

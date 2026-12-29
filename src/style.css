@@ -79,3 +79,9 @@ nav button:focus-visible{outline-offset:-3px}
  .lab{width:128px;grid-template-columns:22px 1fr}.lab b{font-size:15px;line-height:20px}.lab i{line-height:20px}.lab span{display:none}#full{display:none}
  #tools{position:absolute;right:16px;top:14px}#head>div:first-child{padding-right:84px}
  #card{grid-template-columns:1fr;padding:12px 14px}#card p,#card code{font-size:13px}#card h2{font-size:14px}}
+/* Version en ligne : pas de notes, une barre Précédent / Suivant, et sur petit écran une scène qui tient dans la hauteur */
+#pas{display:none}.public #toggle{display:none}
+.public #pas{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#0a0b0c;border-top:1px solid var(--line);padding:8px 12px max(8px,env(safe-area-inset-bottom))}
+#pas button{min-height:48px;min-width:118px}#suiv{border-color:var(--hot)}#ou{font-size:14px;color:#d5d3cd;text-align:center}
+.public{grid-template-rows:minmax(0,1fr) auto auto}
+@media(max-width:1000px){.public{height:100vh;height:100dvh;min-height:0;overflow:hidden}.public #stage{flex:1 1 0;height:auto;min-height:0}.public #gl{touch-action:none}}

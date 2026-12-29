@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <title>La mégalopole éclatée</title>
-<meta name="claude:search" content="Webapp de présentation en français pour un talk de deux heures qui explique l'IA open weight en local. Le modèle est une ville la nuit, la machine est son réseau électrique. On navigue de séquence en séquence dans une ville 3D, avec des démos à manipuler, des notes d'orateur. Rendu sombre et réaliste, fenêtres allumées, sol mouillé qui reflète, brume, accent orange.">
+<meta name="claude:search" content="Webapp de présentation en français pour un talk de deux heures qui explique l'IA open weight en local. Le modèle est une ville la nuit, la machine est son réseau électrique. On navigue de séquence en séquence dans une ville 3D, avec des démos à manipuler. Rendu sombre et réaliste, fenêtres allumées, sol mouillé qui reflète, brume, accent orange.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 @font-face{font-family:"Inter";font-weight:400 600;font-display:swap;src:url(data:font/woff2;base64,{{POLICE_INTER}}) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"JetBrains Mono";font-weight:400 500;font-display:swap;src:url(data:font/woff2;base64,{{POLICE_MONO}}) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-{{STYLE}}</style></head><body>
+{{STYLE}}</style></head><body class="{{CLASSE}}">
 <main id="stage">
  <canvas id="gl" aria-label="Ville en trois dimensions, à faire tourner en glissant"></canvas>
  <svg id="lines" aria-hidden="true"></svg><div id="zoom" role="group" aria-label="Zoom"><button data-z=".7" aria-label="Zoomer" title="Zoomer (+)">+</button><output id="zv">100 %</output><button data-z="1.43" aria-label="Dézoomer" title="Dézoomer (-)">−</button><button id="zr" disabled title="Revenir au cadrage (0)">Recadrer</button></div><div id="labs"></div>
@@ -19,6 +19,7 @@
  <p style="font-size:13px;color:var(--dim);margin-top:28px">← → séquence · ↑ ↓ moment · Page suivante ou espace : avancer pas à pas (télécommande) · N : notes</p>
 </aside>
 <nav aria-label="Séquences"></nav>
+<div id="pas" role="group" aria-label="Avancer dans la présentation"><button id="prec"><span aria-hidden="true">‹ </span>Précédent</button><span id="ou" aria-live="polite"></span><button id="suiv">Suivant<span aria-hidden="true"> ›</span></button></div>
 <script id="corps" type="text/plain">{{MODELE_HUMAIN}}</script>
 <script id="fourmi" type="text/plain">{{MODELE_FOURMI}}</script>
 <script id="data" type="application/json">{{SEQUENCES}}</script>

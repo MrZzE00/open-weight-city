@@ -3,15 +3,15 @@ const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path'), os = require('os');
 const racine = path.join(__dirname, '..');
 
-async function ouvrir({ largeur = 800, hauteur = 600, ancre = '', anime = false, modifier } = {}) {
-  let fichier = path.join(racine, 'index.html'), dossier;
+async function ouvrir({ largeur = 800, hauteur = 600, ancre = '', anime = false, modifier, fichier: nom = 'orateur.html', contexte = {} } = {}) {
+  let fichier = path.join(racine, nom), dossier;
   if (modifier) {
     dossier = fs.mkdtempSync(path.join(os.tmpdir(), 'mega-'));
     fs.writeFileSync(path.join(dossier, 'index.html'), modifier(fs.readFileSync(fichier, 'utf8')));
     fichier = path.join(dossier, 'index.html');
   }
   const nav = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] });
-  const page = await nav.newPage({ viewport: { width: largeur, height: hauteur }, offline: true });
+  const page = await nav.newPage({ viewport: { width: largeur, height: hauteur }, ...contexte, offline: true });
   const erreurs = [];
   page.on('pageerror', e => erreurs.push(e.message));
   page.on('console', m => { if (m.type() === 'error') erreurs.push(m.text().slice(0, 300)); });

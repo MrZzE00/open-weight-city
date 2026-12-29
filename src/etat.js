@@ -20,4 +20,4 @@ const draw9=()=>{const s=new Set([0]);while(s.size<9)s.add(1+Math.floor(Math.ran
 
 /* ---------- Scène ---------- */
 let G=null;
-try{G=scene()}catch(e){console.warn(e);$('stage').insertAdjacentHTML('beforeend','<p id="nogl">La 3D n’a pas pu démarrer dans ce navigateur. Les séquences, les notes et les démos restent utilisables.</p>')}
+try{G=scene()}catch(e){console.warn(e);$('stage').insertAdjacentHTML('beforeend','<p id="nogl">La 3D n’a pas pu démarrer dans ce navigateur. Les séquences et les démos restent utilisables.</p>')}
