@@ -9,6 +9,8 @@ test('public : aucune note dans index.html', async () => {
   const prives = JSON.parse(lire('src/sequences.json')).flatMap(s => [s.goal, ...s.steps.map(p => p[1]), ...textes(s.notes)]).filter(t => t.length > 25);
   egal(prives.filter(t => html.includes(t) || html.includes(JSON.stringify(t).slice(1, -1))), [], 'textes privés retrouvés');
   egal(donnees.every(s => !s.goal && !s.notes.length && s.steps.every(p => !p[1])), true, 'données vidées');
+  const voulus = JSON.parse(lire('src/sequences.json')).flatMap(s => s.steps.map(p => p[2]).filter(Boolean)), vus = donnees.flatMap(s => s.steps.map(p => p[0]));
+  egal(voulus.filter(t => !vus.includes(t)), [], 'textes publics absents');
   return `${prives.length} textes cherchés`;
 });
 

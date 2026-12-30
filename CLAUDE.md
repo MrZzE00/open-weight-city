@@ -13,7 +13,7 @@ Le dépôt est public : aucun nom, e-mail, chemin personnel ou donnée client da
 
 Les deux sont fabriquées par `npm run build` à partir de `src/`. Ne jamais les modifier à la main.
 
-Sur la version publique, seuls les titres de moment qui commencent par « restent visibles. Une réplique va dans le texte du moment, jamais dans son titre ni dans un libellé de `src/vues.js`. Les notes restent lisibles dans `src/sequences.json`.
+Dans `src/sequences.json`, un moment peut avoir un troisième texte, écrit pour le public : il s'affiche sur `index.html` et jamais sur scène. Sans lui, seuls les titres de moment qui commencent par « restent visibles. Une réplique va dans le texte du moment, jamais dans son titre ni dans un libellé de `src/vues.js`. Les notes restent lisibles dans `src/sequences.json`.
 
 ## Commandes
 

@@ -85,3 +85,4 @@ nav button:focus-visible{outline-offset:-3px}
 #pas button{min-height:48px;min-width:118px}#suiv{border-color:var(--hot)}#ou{font-size:14px;color:#d5d3cd;text-align:center}
 .public{grid-template-rows:minmax(0,1fr) auto auto}
 @media(max-width:1000px){.public{height:100vh;height:100dvh;min-height:0;overflow:hidden}.public #stage{flex:1 1 0;height:auto;min-height:0}.public #gl{touch-action:none}}
+.public #sub{font-size:clamp(15px,1.5vw,21px);max-width:44em}

@@ -18,7 +18,7 @@ const show=()=>{enter();const s=S[cur],v=VIEWS[s.id](step),st=s.steps[step];G?.s
  const c=v[2]?CTL[v[2]]():'';if(show.c!==c){$('ctl').innerHTML=show.c=c;$('ctl').hidden=!c}
  $('head').firstElementChild.style.visibility=v[0].photo?'hidden':'';
  // Sans les notes, la salle ne voit que les phrases qui lui sont destinées, pas les indications de mise en scène
- $('sub').textContent=v[0].photo||v[2]=='card'||(v[2]=='cmd'&&step==0)||(document.body.classList.contains('solo')&&st[0][0]!='«')?'':st[0]};
+ $('sub').textContent=v[0].photo||v[2]=='card'||(v[2]=='cmd'&&step==0)||(document.body.matches('.solo:not(.public)')&&st[0][0]!='«')?'':st[0]};
 const go=(i,k=0,hash=true)=>{i=clamp(i,0,S.length-1);const n=i!==cur||!go.ran;go.ran=1;cur=i;const s=S[i];if(n&&s.id=='ligne')G?.race();step=k<0?s.steps.length-1:clamp(k,0,s.steps.length-1);
  if(n){$('title').textContent=i?s.title:'Une mégalopole dans mon laptop : comprendre l’IA open weight';$('goal').textContent='But : '+s.goal;$('tech').innerHTML=s.tech?`<b>${esc(s.tech[0])}</b><span>dans la ville : ${esc(s.tech[1])}</span>`:'';if(s.ex)$('tech').insertAdjacentHTML('beforeend',`<small>${esc(s.ex)}</small>`);
   $('notes').innerHTML=s.notes.map(([k,v])=>k=='list'?`<ol>${v.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:k=='code'?`<pre>${esc(v)}</pre>`:k=='qa'?v.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join(''):k=='p'?`<h3>${esc(v)}</h3>`:`<h3>${esc(k)}</h3><p>${esc(v)}</p>`).join('');

@@ -7,8 +7,8 @@ const fs = require('fs'), path = require('path');
 const src = (f, enc = 'utf8') => fs.readFileSync(path.join(__dirname, 'src', f), enc);
 
 const sequences = src('sequences.json');
-// Pour le public : ni but, ni notes, ni répliques, ni titres de mise en scène. Seules restent les phrases destinées à la salle
-const publiques = JSON.stringify(JSON.parse(sequences).map(({ goal, notes, steps, ...s }) => ({ ...s, goal: '', notes: [], steps: steps.map(([titre]) => [titre[0] === '«' ? titre : '', '']) })));
+// Pour le public : ni but, ni notes, ni répliques, ni titres de mise en scène. Restent le texte écrit pour le public (troisième élément d'un moment) ou, à défaut, la phrase destinée à la salle
+const publiques = JSON.stringify(JSON.parse(sequences).map(({ goal, notes, steps, ...s }) => ({ ...s, goal: '', notes: [], steps: steps.map(([titre, , texte]) => [texte || (titre[0] === '«' ? titre : ''), '']) })));
 
 const parties = {
   POLICE_INTER: src('tiers/inter.woff2', 'base64'),
