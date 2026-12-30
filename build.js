@@ -18,7 +18,9 @@ const parties = {
   MODELE_FOURMI: src('modeles/ant.bin', 'base64'),
   THREE: src('tiers/three.min.js'),
   ETAT: src('etat.js'),
-  SCENE: src('scene.js'),
+  // le compagnon s'insère dans la scène, juste avant ce qu'elle expose
+  SCENE: src('scene.js').replace('/*PERSONA*/', () => src('persona.js')),
+  PERSONA: src('modeles/persona.json'),
   VUES: src('vues.js'),
   APP: src('app.js'),
 };
