@@ -30,7 +30,7 @@ test('télécommande : tout le talk avec deux boutons', async () => {
   try {
     await page.waitForTimeout(1500);
     let n = 0;
-    while (!(await etat(page)).startsWith('#reserve') && n < 120) { await page.keyboard.press('PageDown'); n++; }
+    while (!(await etat(page)).startsWith('#reserve') && n < 160) { await page.keyboard.press('PageDown'); n++; }
     egal((await etat(page)).startsWith('#reserve'), true, `réserve atteinte (${n} appuis)`);
     while (!(await etat(page)).startsWith('#promenade|0') && n < 240) { await page.keyboard.press('PageUp'); n++; }
     egal((await etat(page)).startsWith('#promenade|0'), true, 'retour au début');

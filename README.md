@@ -27,14 +27,16 @@ La ville est le modèle, son réseau électrique est la machine.
 | ↓ au KV cache, deuxième moment | Un mot de plus et le calcul des lectures, jusqu’à 9 |
 | ↓ au KV cache, troisième moment | Tokens lus doublés jusqu’à la limite, avec la taille du KV cache |
 | ↓ dans LLMfit | Mémoire, modèle puis applications une à une ; au dernier moment, 16, 24 puis 32 Go |
+| ↓ à l’entraînement | Trois corrections, réponse avant et après, conversation ouverte puis fermée |
 | ↓ dans Token, au calcul | CPU seul, puis avec le GPU |
 | ↓ au geste 4 | Message clair puis ambigu, puis seuils de décision à 50, 80 et 95 % |
 | ↓ dans la vitesse | Course à l'arrêt puis départ, formule, ligne × 2, retour, Qwen4 35B |
 | ↓ ↑ à la fin de l'ouverture | Index : éclaire un élément à la fois, de 01 à 05, puis tout |
 | ↓ dans la quantization | 16, 8, 4 puis 2 bits, avant de passer au moment suivant |
-| ↓ dans le MoE | Mot suivant : 3 fois à « Neuf numéros », 4 fois à « Trois sources d'électricité » |
+| ↓ dans le MoE | Mot suivant : 3 fois à « Neuf numéros » et à « Trois sources d'électricité » |
 | Espace, page suivante, page précédente | Télécommande : toutes les sous-étapes, comme ↓ ↑, puis la séquence suivante ou précédente |
 | N | Afficher ou masquer les notes |
+| P | Faire pleuvoir ou arrêter la pluie (coupée au départ) |
 | + - 0 | Zoomer, dézoomer, recadrer |
 
 À la souris : la molette zoome, glisser tourne la vue, Maj + glisser la déplace.
@@ -47,7 +49,7 @@ La ville est le modèle, son réseau électrique est la machine.
 
 | Fichier | Contenu |
 |---|---|
-| `src/sequences.json` | Titres, horaires, phrases à l'écran et notes de l'orateur |
+| `src/sequences.json` | Titres, phrases à l'écran et notes de l'orateur |
 | `src/vues.js` | Pour chaque moment : cadrage, étiquettes et démo |
 | `src/scene.js` | La scène 3D : ville, eau, foule, fourmis, lumières et rendu |
 | `src/etat.js`, `src/app.js` | État des démos, boutons, clavier |
@@ -70,7 +72,7 @@ npx playwright install chromium
 npm test
 ```
 
-Environ 5 minutes sans carte graphique. Les tests tournent réseau coupé et échouent si la page demande quoi que ce soit à internet. Ils vérifient que three.js et les polices se chargent, ouvrent chaque moment, cliquent sur tous les boutons, vérifient le zoom et le clavier, et cherchent les pixels invalides qui feraient clignoter l'image. Ils ne mesurent pas la fluidité : elle se juge sur la machine de présentation.
+Plus de 5 minutes sans carte graphique. Les tests tournent réseau coupé et échouent si la page demande quoi que ce soit à internet. Ils vérifient que three.js et les polices se chargent, ouvrent chaque moment, cliquent sur tous les boutons, vérifient le zoom et le clavier, et cherchent les pixels invalides qui feraient clignoter l'image. Ils ne mesurent pas la fluidité : elle se juge sur la machine de présentation.
 
 ## Régénérer les modèles 3D
 

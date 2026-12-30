@@ -2,8 +2,8 @@
 const { spawn } = require('child_process'), path = require('path');
 const taches = [
   ['horsligne'], ['public'], ['telecommande'],
-  ['parcours', 0, 2], ['parcours', 2, 2], ['parcours', 4, 1], ['parcours', 5, 3], ['parcours', 8, 3], ['parcours', 11, 3],
-  ['zoom', 0, 5], ['zoom', 5, 5], ['zoom', 10, 4], ['clavier'], ['pixels', 'promenade'], ['pixels', 'quantization'],
+  ['parcours', 0, 2], ['parcours', 2, 1], ['parcours', 3, 2], ['parcours', 5, 1], ['parcours', 6, 3], ['parcours', 9, 3], ['parcours', 12, 3],
+  ['zoom', 0, 5], ['zoom', 5, 5], ['zoom', 10, 5], ['clavier'], ['pixels', 'promenade'], ['pixels', 'quantization'],
 ];
 let echec = 0;
 const suivant = () => new Promise(fin => {

@@ -1,7 +1,7 @@
 // Ouvre chaque moment des séquences demandées, animations actives, et clique sur tous les boutons des démos
 //   node tests/parcours.js <première séquence> <nombre>
 const { ouvrir, egal, test } = require('./outils');
-const de = +(process.argv[2] ?? 0), nb = +(process.argv[3] ?? 14);
+const de = +(process.argv[2] ?? 0), nb = +(process.argv[3] ?? 15);
 
 test(`parcours ${de} à ${de + nb - 1}`, async () => {
   const { page, erreurs, fermer } = await ouvrir({ largeur: 390, hauteur: 300, anime: true });

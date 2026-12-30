@@ -1,6 +1,6 @@
 // Vérifie le zoom sur chaque séquence : bouton, molette, clavier, puis retour au cadrage
 const { ouvrir, egal, test } = require('./outils');
-const de = +(process.argv[2] ?? 0), nb = +(process.argv[3] ?? 14);
+const de = +(process.argv[2] ?? 0), nb = +(process.argv[3] ?? 15);
 
 test(`zoom ${de} à ${de + nb - 1}`, async () => {
   const { page, erreurs, fermer } = await ouvrir({ largeur: 390, hauteur: 300 });
