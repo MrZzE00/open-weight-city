@@ -693,8 +693,9 @@ gl_Position=projectionMatrix*viewMatrix*vec4(p+d*position.y*.42*S+side*position.
   P.forEach(p=>{const u=(calm?1:clamp((now-p.l.t)/.6,0,1))*(next?0:1),e=ease(u),{el,s}=p.l,ty=p.ly+13,ex=lx-10,x=p.x+(ex-p.x)*e;el.style.opacity=u;el.style.transform=`translate(${lx+10*(1-e)}px,${p.ly}px)`;const vis=p.x>-20&&p.x<lx-6&&p.y>50&&p.y<foot+60,foc=view.foc,on=foc==p.l.k,dk=foc&&!on?.4:1;el.style.opacity=vis?u*dk:0;el.classList.toggle('on',on);s.forEach(q=>q.style.opacity=dk<1?.3:'');const kx=Math.max(p.x+10,ex-24);s[0].setAttribute('d',u<1?`M${p.x} ${p.y}L${x} ${p.y+(ty-p.y)*e}`:`M${p.x} ${p.y}L${Math.min(kx,ex)} ${ty}L${ex} ${ty}`);for(const c of[s[1],s[2]]){c.setAttribute('cx',p.x);c.setAttribute('cy',p.y)}s.forEach(q=>q.style.visibility=u>0&&vis?'':'hidden')})};
  const tick=ms=>{requestAnimationFrame(tick);frame(ms)};requestAnimationFrame(tick);
  /* Le persona : un compagnon de présentation en points lumineux, ancré à la caméra, qui suit la navigation.
-   Absent des petits écrans et des cartes graphiques trop justes. Animations réduites : ni vol, ni téléportation, ni éclairs. */
-;(()=>{if(matchMedia('(max-width:700px),(max-height:500px)').matches||R.capabilities.maxVertexUniforms<400)return;
+   Toujours affiché, en plus petit sur un téléphone, et atténué quand il passe derrière un texte.
+   Seules les cartes graphiques trop justes s'en passent. Animations réduites : ni vol, ni téléportation, ni éclairs. */
+;(()=>{if(R.capabilities.maxVertexUniforms<400)return;
 const D=JSON.parse($('persona').textContent),bin=(s,T)=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new T(u.buffer)};
 const NB=D.noms.length,BN={};D.noms.forEach((n,i)=>BN[n]=i);const PAR=D.parents,HIPS=BN.Hips,ORDRE=D.noms.map((_,i)=>i).sort((a,b)=>{const p=i=>{let n=0;while(PAR[i]>=0){i=PAR[i];n++}return n};return p(a)-p(b)});
 const Q=()=>new T.Quaternion(),CL={};for(const k in D.clips){const c=D.clips[k];CL[k]={...c,q:bin(c.q,Float32Array),h:bin(c.h,Float32Array)}}
@@ -803,7 +804,7 @@ function electricite(dt){const d=U.uD.value,actif=d>.002&&d<.998,choc=Math.max(0
  if(actif){const front=d*1.3-.15;for(let k=0;k<3;k++)flamme(point(front))}
  for(let i=0;i<NF;i++){if(fl[i]<=0)continue;fl[i]=Math.max(0,fl[i]-dt*1.9);for(let k=0;k<3;k++)fpq[i*3+k]+=fv[i*3+k]*dt}gF.attributes.position.needsUpdate=gF.attributes.aL.needsUpdate=true}
 // ---- la place du compagnon, en coordonnées d'écran : elle reste la même quelle que soit la vue
-const PLACE={x:.74,y:-.8,h:.42},SOCLE=-.9,loin={x:0,y:0,p:0,cap:0,v:0},ss=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
+const PLACE={x:.74,y:-.8,h:.42},loin={x:0,y:0,p:0,cap:0,v:0},ss=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
 const fp=V(0,0,0);let T_=0,dern=0,fT=-9,oT=-9,jeu=null,t0=0,wg=0,tParle=-9,cParle='parle';
 const A=pose(),B=pose();
 // les jambes battent doucement, en opposition, les genoux avec un temps de retard
@@ -906,10 +907,17 @@ let libre=1,cache=false,tl=-9;
 function gene(x){const c=document.querySelector('canvas').getBoundingClientRect(),g=c.left+(x-.15+1)/2*c.width,d=c.left+(x+.15+1)/2*c.width,h=c.top+(1-(PLACE.y+2*PLACE.h))/2*c.height,b=c.top+(1-PLACE.y)/2*c.height;
  return touche([g,h,d,b])}
 // trois places possibles, par ordre de préférence : à droite, au bord droit en plus petit, à gauche
-const PLACES=[[.76,.42],[.9,.36],[.93,.28]];let rang=0,vise=PLACES[0],tc=0;
+const GRAND=[[.76,.42],[.86,.36],[.9,.28]],ETROIT=[[.7,.24],[.74,.21],[.78,.18]],petit=matchMedia('(max-width:700px),(max-height:500px)');
+let PLACES=petit.matches?ETROIT:GRAND,rang=0,vise=PLACES[0],tc=0;PLACE.x=vise[0];PLACE.h=vise[1];
+petit.addEventListener('change',()=>{PLACES=petit.matches?ETROIT:GRAND;vise=PLACES[rang]});
 // toujours à droite. Le choix se fait à l'arrivée d'un voyage ; pendant une section, il ne peut que se serrer vers le bord, jamais revenir
 const choisirCote=()=>{let n=1e9;PLACES.forEach((p,i)=>{const g=gene(p[0]);if(g<n){n=g;rang=i}});vise=PLACES[rang]};
-function glisse(dt){if(!jeu&&!voyage.length&&(tc+=dt)>.5){tc=0;if(rang<PLACES.length-1&&gene(vise[0])>0&&gene(PLACES[rang+1][0])<gene(vise[0]))vise=PLACES[++rang]}const k=1-Math.exp(-3.5*dt);PLACE.x+=(vise[0]-PLACE.x)*k;PLACE.h+=(vise[1]-PLACE.h)*k}
+// sur un téléphone, les panneaux montent haut : il se pose juste au-dessus d'eux, et se fait plus petit s'il manque de place
+let haut=1,assise=-.8,tp=-9;
+function pose_sur_panneau(){if(!petit.matches){haut=1;assise=-.8;return}if(T_-tp<.2)return;tp=T_;const c=document.querySelector('canvas').getBoundingClientRect(),dessus=(sel,f,d)=>[...document.querySelectorAll(sel)].filter(e=>e.checkVisibility({opacityProperty:true,visibilityProperty:true})).map(e=>e.getBoundingClientRect()).filter(r=>r.width&&r.height).reduce((m,r)=>f(m,r),d);
+ const bas=dessus('#ctl>*,#sub',(m,r)=>Math.min(m,r.top),c.bottom-c.height*.1),titre=dessus('#head h1,#tech',(m,r)=>Math.max(m,r.bottom),c.top),libreH=Math.max(.16,Math.min(vise[1],(bas-titre)/c.height*.9));
+ assise=Math.max(-.8,Math.min(1-2*(titre-c.top)/c.height-2*libreH,1-2*(bas-4-c.top)/c.height));haut=libreH/vise[1]}
+function glisse(dt){pose_sur_panneau();if(!jeu&&!voyage.length&&(tc+=dt)>.5){tc=0;if(rang<PLACES.length-1&&gene(vise[0])>0&&gene(PLACES[rang+1][0])<gene(vise[0]))vise=PLACES[++rang]}const k=1-Math.exp(-3.5*dt);PLACE.x+=(vise[0]-PLACE.x)*k;PLACE.h+=(vise[1]*haut-PLACE.h)*k;PLACE.y+=(assise-PLACE.y)*k}
 let arrive=-1e9,clac=0,fC=-9;
 const faits=new Set(),joue=n=>{jeu=n;t0=T_;faits.clear();vol=null};
 // ---- pose et placement, au moment du rendu : la caméra a fini de bouger
@@ -931,16 +939,16 @@ const avantRendu=sc.onBeforeRender;sc.onBeforeRender=function(r,s,c,...a){avantR
  fp.copy(haut_(.55));
  bout.position.copy(joint('RightHandThumb4')).add(joint('RightHandMiddle2')).multiplyScalar(.5).applyMatrix4(racine.matrixWorld);const cl=Math.max(0,1-(T_-fC)/.3);bout.scale.setScalar(haut*(.03+.3*cl));bout.material.opacity=(ss((wg-.75)/.25)*.25+cl*.9)*vis;
  flash.position.copy(fp);const f=Math.max(0,1-(T_-fT)/.3);flash.material.opacity=f*.38;flash.scale.setScalar(haut*(.35+.7*(1-f)));
- const sol=ndc(PLACE.x,SOCLE,prof);for(const o of[anneau,onde]){o.position.copy(sol);o.quaternion.copy(cam.quaternion).multiply(Q().setFromAxisAngle(V(1,0,0),-1.33))}
+ const sol=ndc(PLACE.x,PLACE.y-.1,prof);for(const o of[anneau,onde]){o.position.copy(sol);o.quaternion.copy(cam.quaternion).multiply(Q().setFromAxisAngle(V(1,0,0),-1.33))}
  // les cercles suivent les pieds, pas une horloge : ils sont là quand il est posé, l'onde part à l'instant où il touche ou quitte sa place
  const ecartSol=Math.hypot(loin.x,loin.y,loin.p),pose=U.uD.value<.13&&ecartSol<(pose_?.045:.018);if(pose!==pose_){pose_=pose;oT=T_}
  lueur+=((pose?1:0)-lueur)*(1-Math.exp(-18*dt_));anneau.scale.setScalar(haut*.62);anneau.material.opacity=.3*lueur;const k=(T_-oT)/.8;onde.scale.setScalar(haut*(.3+Math.max(0,Math.min(1,k))*.5));onde.material.opacity=k<1?(1-k)*.8:0;
  electricite(dt>0?dt:.016);
- // étiquettes toujours lisibles : devant l'une d'elles, il s'efface vite, et ne revient que la voie franchement libre
+ // étiquettes toujours lisibles : derrière l'une d'elles, il s'atténue vite, et ne reprend son éclat que la voie franchement libre
  if(T_-tl>.06){tl=T_;cache=touche(boite(cache?28:8))>0}
- libre+=((cache?0:1)-libre)*(1-Math.exp(-(cache?22:4)*dt_));if(cache&&libre<.05)libre=0;U.uA.value=libre;
+ libre+=((cache?.6:1)-libre)*(1-Math.exp(-(cache?22:4)*dt_));U.uA.value=libre;
  for(const o of[anneau,onde,flash,bout])o.material.opacity*=libre;
- foudre.visible=plasma.visible=libre>.5;if(libre<.02)racine.visible=false};
+ foudre.visible=plasma.visible=libre>.5};
 function image(ms){requestAnimationFrame(image);const dt=Math.min(.05,(ms-dern)/1000||0);dern=ms;T_+=dt;U.uT.value=T_;
  glisse(dt);anime();vie(A,T_);vole(A,vw,T_);fk(A);geste(A,wg,clac);flotte(A);ressort(A,dt);epaules(A);degage(A);fk(A);for(let b=0;b<NB;b++)MAT[b].compose(GP[b],GQ[b],UN).multiply(IBM[b]);
  tranches(A);
