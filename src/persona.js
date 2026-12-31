@@ -77,6 +77,7 @@ const arcs=new T.LineSegments(gA,mk(POS,'void main(){gl_FragColor=vec4(.45,1.3,1
 function arcsNeufs(){let k=0;for(let a=0;a<NA;a++){let c=Math.random()*N|0,prec=-1;for(let s=0;s<LA;s++){let v=voisins[c];while(!v.length){c=Math.random()*N|0;v=voisins[c];prec=-1}let n=v[Math.random()*v.length|0];if(n===prec)n=v[Math.random()*v.length|0];arcI[k++]=c;arcI[k++]=n;prec=c;c=n}}gA.index.needsUpdate=true}
 const masque=new T.Mesh(gS,mk(POS,'void main(){gl_FragColor=vec4(0.);}',{blending:T.NormalBlending,colorWrite:false,depthWrite:true,polygonOffset:true,polygonOffsetFactor:2,polygonOffsetUnits:4}));
 [masque,fond,surf,fil,brume,pts,arcs].forEach((o,i)=>{o.frustumCulled=false;o.renderOrder=[30,31,32,33,33,34,34][i];racine.add(o)});
+/*VISAGE*/
 // ---- socle lumineux sous les pieds, halo au doigt, éclat
 const disque=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.3,'rgba(120,220,255,.45)');g.addColorStop(1,'rgba(0,80,160,0)');x.fillStyle=g;x.fillRect(0,0,128,128);return new T.CanvasTexture(c)})();
 const spr=()=>{const m=new T.Sprite(new T.SpriteMaterial({map:disque,transparent:true,depthWrite:false,depthTest:false,blending:T.AdditiveBlending,opacity:0}));m.renderOrder=40;sc.add(m);return m};
@@ -104,7 +105,7 @@ function electricite(dt){const d=U.uD.value,actif=d>.002&&d<.998,choc=Math.max(0
  if(T_-tF>.045){tF=T_;eclats=[];
   if(actif){const front=d*1.3-.15;for(let k=0;k<6;k++){const a=point(front),b=a.clone().add(V(al()*.55,(al()+.1)*.4,al()*.4).multiplyScalar(EC*1.5));eclair(a,b,.006,.85,4,1)}for(let k=0;k<5;k++)eclair(point(front),point(front),.004,.75,3,0)}
   if(choc>0){for(let k=0;k<3;k++){const bas=fp.clone().add(V(al()*.8,-.9,al()*.8).multiplyScalar(EC));eclair(fp.clone().add(V(al()*.9,1.5+Math.random()*.6,0).multiplyScalar(EC)),bas,.012*choc,choc,4,2)}}
-  if(!actif&&d<.01&&!calm&&Math.random()<.18){const i=Math.random()*N|0;let k=i;for(let s=0;s<4;s++){const v=voisins[k];if(v.length)k=v[Math.random()*v.length|0]}eclair(sommet(i),sommet(k),.0022,.6,3,0)}}
+  if(!actif&&d<.01&&!aspectReel&&!calm&&Math.random()<.18){const i=Math.random()*N|0;let k=i;for(let s=0;s<4;s++){const v=voisins[k];if(v.length)k=v[Math.random()*v.length|0]}eclair(sommet(i),sommet(k),.0022,.6,3,0)}}
  if(T_-fC<.2&&T_-tE>.04){tE=T_;const o=bout.position;for(let k=0;k<6;k++)eclair(o.clone(),o.clone().add(V(al(),al(),al()).multiplyScalar(EC*.45)),.004,.9,3,0)}
  rubans();
  if(actif){const front=d*1.3-.15;for(let k=0;k<3;k++)flamme(point(front))}
@@ -249,7 +250,7 @@ const avantRendu=sc.onBeforeRender;sc.onBeforeRender=function(r,s,c,...a){avantR
  // les cercles suivent les pieds, pas une horloge : ils sont là quand il est posé, l'onde part à l'instant où il touche ou quitte sa place
  const ecartSol=Math.hypot(loin.x,loin.y,loin.p),pose=U.uD.value<.13&&ecartSol<(pose_?.045:.018);if(pose!==pose_){pose_=pose;oT=T_}
  lueur+=((pose?1:0)-lueur)*(1-Math.exp(-18*dt_));anneau.scale.setScalar(haut*.62);anneau.material.opacity=.3*lueur;const k=(T_-oT)/.8;onde.scale.setScalar(haut*(.3+Math.max(0,Math.min(1,k))*.5));onde.material.opacity=k<1?(1-k)*.8:0;
- electricite(dt>0?dt:.016);
+ electricite(dt>0?dt:.016);poseTete(r,vis,dt>0?dt:.016);
  // étiquettes toujours lisibles : derrière l'une d'elles, il s'atténue vite, et ne reprend son éclat que la voie franchement libre
  if(T_-tl>.06){tl=T_;cache=touche(boite(cache?28:8))>0}
  libre+=((cache?.6:1)-libre)*(1-Math.exp(-(cache?22:4)*dt_));U.uA.value=libre;
@@ -258,7 +259,7 @@ const avantRendu=sc.onBeforeRender;sc.onBeforeRender=function(r,s,c,...a){avantR
 function image(ms){requestAnimationFrame(image);const dt=Math.min(.05,(ms-dern)/1000||0);dern=ms;T_+=dt;U.uT.value=T_;
  glisse(dt);anime();vie(A,T_);vole(A,vw,T_);fk(A);geste(A,wg,clac);flotte(A);ressort(A,dt);epaules(A);degage(A);fk(A);for(let b=0;b<NB;b++)MAT[b].compose(GP[b],GQ[b],UN).multiply(IBM[b]);
  tranches(A);
- U.uG.value=wg;arcs.visible=!calm;masque.visible=U.uD.value<.04;
+ U.uG.value=wg;arcs.visible=!calm;masque.visible=U.uD.value<.04;aspect();
  if(T_-arcT>.09){arcT=T_;arcsNeufs()}}
 requestAnimationFrame(image);
 // ---- la caméra : on prend de la hauteur et du recul, puis on descend droit sur la zone expliquée

@@ -19,7 +19,7 @@ const parties = {
   THREE: src('tiers/three.min.js'),
   ETAT: src('etat.js'),
   // le compagnon s'insère dans la scène, juste avant ce qu'elle expose
-  SCENE: src('scene.js').replace('/*PERSONA*/', () => src('persona.js')),
+  SCENE: src('scene.js').replace('/*PERSONA*/', () => src('persona.js').replace('/*VISAGE*/', () => src('persona-visage.js'))),
   PERSONA: src('modeles/persona.json'),
   VUES: src('vues.js'),
   APP: src('app.js'),
